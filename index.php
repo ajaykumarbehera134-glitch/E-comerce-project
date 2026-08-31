@@ -142,7 +142,7 @@ if ($db) {
 
             <div style="display:flex; gap:1rem; align-items:center; flex-wrap:wrap;">
                 <button type="button" class="btn-stark btn-add-to-cart" data-product-id="5">
-                    GRAB IT → <?= format_price(2299) ?>
+                    GRAB IT → <?= format_price(899) ?>
                 </button>
                 <a href="<?= BASE_URL ?>/drops.php" class="btn-stark btn-stark-outline" style="border-color:var(--hot-pink); color:#fff;">
                     VIEW ALL DROPS

@@ -108,8 +108,8 @@ define('DB_PASS', $dbPass);
 // Currency Settings
 define('CURRENCY_SYMBOL', '₹');
 define('CURRENCY_CODE', 'INR');
-define('FREE_DELIVERY_THRESHOLD', 1999.00);
-define('STANDARD_DELIVERY_FEE', 99.00);
+define('FREE_DELIVERY_THRESHOLD', 799.00);
+define('STANDARD_DELIVERY_FEE', 49.00);
 define('DEFAULT_ELECTRICITY_TARIFF', 8.00); // ₹8 per kWh standard residential
 
 // Brand Colors
