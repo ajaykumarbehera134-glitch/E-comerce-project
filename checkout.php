@@ -111,7 +111,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['place_order'])) {
                     INSERT INTO order_items (order_id, product_id, product_name, price, quantity, total)
                     VALUES (?, ?, ?, ?, ?, ?)
                 ");
-                $stockStmt = $db->prepare("UPDATE products SET stock = GREATEST(0, stock - ?) WHERE id = ?");
+                $stockStmt = $db->prepare("UPDATE products SET stock = CASE WHEN stock >= ? THEN stock - ? ELSE 0 END WHERE id = ?");
 
                 foreach ($cartItems as $cItem) {
                     $itemPrice = (float)($cItem['discount_price'] ?? $cItem['price']);
@@ -120,7 +120,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['place_order'])) {
                     $itemStmt->execute([
                         $orderId, $cItem['product_id'], $cItem['name'], $itemPrice, $cItem['quantity'], $itemTotal
                     ]);
-                    $stockStmt->execute([(int)$cItem['quantity'], $cItem['product_id']]);
+                    $stockStmt->execute([(int)$cItem['quantity'], (int)$cItem['quantity'], $cItem['product_id']]);
                 }
 
                 // 3. Clear Cart

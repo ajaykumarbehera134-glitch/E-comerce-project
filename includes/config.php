@@ -39,6 +39,11 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
+// Enable output buffering so header redirects work across all platforms
+if (ob_get_level() === 0) {
+    ob_start();
+}
+
 // Environment & Error reporting (Development friendly for demo)
 error_reporting(E_ALL);
 ini_set('display_errors', 0); // Log errors, don't break JSON/HTML rendering

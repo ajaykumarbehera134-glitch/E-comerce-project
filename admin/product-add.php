@@ -49,26 +49,30 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } elseif ($price <= 0) {
             $error = 'Please provide a valid positive price.';
         } else {
-            $stmt = $db->prepare("
-                INSERT INTO products (
-                    name, slug, sku, category_id, tagline, 
-                    short_desc, description, price, discount_price, 
-                    stock, rating, power_consumption, energy_score, 
-                    features, specs, vibes, image, is_featured, is_drop, 
-                    badge_text, badge_color
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-            ");
-            $stmt->execute([
-                $name, $slug, $sku, $categoryId, $tagline,
-                $shortDesc, $description, $price, $discountPrice,
-                $stock, $rating, $power, $energyScore,
-                $features, $specs, $vibes, $image, $isFeatured, $isDrop,
-                $badgeText, $badgeColor
-            ]);
+            try {
+                $stmt = $db->prepare("
+                    INSERT INTO products (
+                        name, slug, sku, category_id, tagline, 
+                        short_desc, description, price, discount_price, 
+                        stock, rating, power_consumption, energy_score, 
+                        features, specs, vibes, image, is_featured, is_drop, 
+                        badge_text, badge_color
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                ");
+                $stmt->execute([
+                    $name, $slug, $sku, $categoryId, $tagline,
+                    $shortDesc, $description, $price, $discountPrice,
+                    $stock, $rating, $power, $energyScore,
+                    $features, $specs, $vibes, $image, $isFeatured, $isDrop,
+                    $badgeText, $badgeColor
+                ]);
 
-            set_flash('success', "New appliance '{$name}' successfully added to catalog.");
-            header('Location: ' . BASE_URL . '/admin/products.php');
-            exit;
+                set_flash('success', "New appliance '{$name}' successfully added to catalog.");
+                header('Location: ' . BASE_URL . '/admin/products.php');
+                exit;
+            } catch (Exception $e) {
+                $error = 'Failed to create appliance: ' . $e->getMessage();
+            }
         }
     }
 }

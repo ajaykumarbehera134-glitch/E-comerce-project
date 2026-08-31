@@ -61,27 +61,31 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } elseif ($price <= 0) {
             $error = 'Price must be a positive number.';
         } else {
-            $upStmt = $db->prepare("
-                UPDATE products SET 
-                name = ?, slug = ?, sku = ?, category_id = ?, tagline = ?, 
-                short_desc = ?, description = ?, price = ?, discount_price = ?, 
-                stock = ?, power_consumption = ?, energy_score = ?, 
-                features = ?, vibes = ?, image = ?, is_featured = ?, is_drop = ?, 
-                badge_text = ?, badge_color = ?
-                WHERE id = ?
-            ");
-            $upStmt->execute([
-                $name, $slug, $sku, $categoryId, $tagline,
-                $shortDesc, $description, $price, $discountPrice,
-                $stock, $power, $energyScore,
-                $features, $vibes, $image, $isFeatured, $isDrop,
-                $badgeText, $badgeColor,
-                $productId
-            ]);
+            try {
+                $upStmt = $db->prepare("
+                    UPDATE products SET 
+                    name = ?, slug = ?, sku = ?, category_id = ?, tagline = ?, 
+                    short_desc = ?, description = ?, price = ?, discount_price = ?, 
+                    stock = ?, power_consumption = ?, energy_score = ?, 
+                    features = ?, vibes = ?, image = ?, is_featured = ?, is_drop = ?, 
+                    badge_text = ?, badge_color = ?
+                    WHERE id = ?
+                ");
+                $upStmt->execute([
+                    $name, $slug, $sku, $categoryId, $tagline,
+                    $shortDesc, $description, $price, $discountPrice,
+                    $stock, $power, $energyScore,
+                    $features, $vibes, $image, $isFeatured, $isDrop,
+                    $badgeText, $badgeColor,
+                    $productId
+                ]);
 
-            set_flash('success', "Appliance '{$name}' specifications updated successfully.");
-            header('Location: ' . BASE_URL . '/admin/products.php');
-            exit;
+                set_flash('success', "Appliance '{$name}' specifications updated successfully.");
+                header('Location: ' . BASE_URL . '/admin/products.php');
+                exit;
+            } catch (Exception $e) {
+                $error = 'Failed to update appliance: ' . $e->getMessage();
+            }
         }
     }
 }
