@@ -14,26 +14,50 @@ $subtotal = 0.0;
 $totalWatts = 0;
 
 if ($db) {
-    if (!empty($_SESSION['user_id'])) {
-        $stmt = $db->prepare("
-            SELECT c.product_id, c.quantity, p.name, p.slug, p.price, p.discount_price, p.image, p.stock, p.power_consumption, c.name as category_name
-            FROM cart c
-            JOIN products p ON c.product_id = p.id
-            JOIN categories c ON p.category_id = c.id
-            WHERE c.user_id = ?
-        ");
-        $stmt->execute([$_SESSION['user_id']]);
-    } else {
-        $stmt = $db->prepare("
-            SELECT c.product_id, c.quantity, p.name, p.slug, p.price, p.discount_price, p.image, p.stock, p.power_consumption, c.name as category_name
-            FROM cart c
-            JOIN products p ON c.product_id = p.id
-            JOIN categories c ON p.category_id = c.id
-            WHERE c.session_id = ? AND c.user_id IS NULL
-        ");
-        $stmt->execute([session_id()]);
+    try {
+        if (!empty($_SESSION['user_id'])) {
+            $stmt = $db->prepare("
+                SELECT c.product_id, c.quantity, p.name, p.slug, p.price, p.discount_price, p.image, p.stock, p.power_consumption, cat.name as category_name
+                FROM cart c
+                JOIN products p ON c.product_id = p.id
+                LEFT JOIN categories cat ON p.category_id = cat.id
+                WHERE c.user_id = ?
+            ");
+            $stmt->execute([$_SESSION['user_id']]);
+        } else {
+            $stmt = $db->prepare("
+                SELECT c.product_id, c.quantity, p.name, p.slug, p.price, p.discount_price, p.image, p.stock, p.power_consumption, cat.name as category_name
+                FROM cart c
+                JOIN products p ON c.product_id = p.id
+                LEFT JOIN categories cat ON p.category_id = cat.id
+                WHERE c.session_id = ? AND c.user_id IS NULL
+            ");
+            $stmt->execute([session_id()]);
+        }
+        $cartItems = $stmt->fetchAll();
+    } catch (Exception $e) {
+        $cartItems = [];
     }
-    $cartItems = $stmt->fetchAll();
+}
+
+// Session cart fallback
+if (empty($cartItems) && !empty($_SESSION['guest_cart']) && $db) {
+    foreach ($_SESSION['guest_cart'] as $pId => $gItem) {
+        try {
+            $pStmt = $db->prepare("
+                SELECT p.id as product_id, p.name, p.slug, p.price, p.discount_price, p.image, p.stock, p.power_consumption, cat.name as category_name
+                FROM products p
+                LEFT JOIN categories cat ON p.category_id = cat.id
+                WHERE p.id = ?
+            ");
+            $pStmt->execute([(int)$pId]);
+            $pRow = $pStmt->fetch();
+            if ($pRow) {
+                $pRow['quantity'] = (int)($gItem['quantity'] ?? 1);
+                $cartItems[] = $pRow;
+            }
+        } catch (Exception $e) {}
+    }
 }
 
 foreach ($cartItems as $item) {

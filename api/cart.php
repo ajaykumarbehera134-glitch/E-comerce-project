@@ -73,6 +73,13 @@ try {
                         $inStmt->execute([$sessionId, $productId, min((int)$product['stock'], $quantity)]);
                     }
                 }
+
+                // Also sync session memory cart
+                if (isset($_SESSION['guest_cart'][$productId])) {
+                    $_SESSION['guest_cart'][$productId]['quantity'] += $quantity;
+                } else {
+                    $_SESSION['guest_cart'][$productId] = ['product_id' => $productId, 'quantity' => $quantity];
+                }
             } else {
                 // Fallback to pure session
                 if (isset($_SESSION['guest_cart'][$productId])) {
