@@ -9,6 +9,10 @@ require_once __DIR__ . '/../includes/database.php';
 require_once __DIR__ . '/../includes/functions.php';
 require_once __DIR__ . '/../includes/auth.php';
 
+if (!headers_sent()) {
+    header('Content-Type: text/html; charset=UTF-8');
+}
+
 // If already authenticated as admin, redirect to control room
 if (is_admin()) {
     header('Location: ' . BASE_URL . '/admin/index.php');

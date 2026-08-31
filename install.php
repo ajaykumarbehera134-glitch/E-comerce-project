@@ -5,6 +5,10 @@
 
 require_once __DIR__ . '/includes/config.php';
 
+if (!headers_sent() && php_sapi_name() !== 'cli') {
+    header('Content-Type: text/html; charset=UTF-8');
+}
+
 $installed = false;
 $logs = [];
 $error = null;

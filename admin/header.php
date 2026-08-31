@@ -8,6 +8,10 @@ require_once __DIR__ . '/../includes/database.php';
 require_once __DIR__ . '/../includes/functions.php';
 require_once __DIR__ . '/../includes/auth.php';
 
+if (!headers_sent()) {
+    header('Content-Type: text/html; charset=UTF-8');
+}
+
 require_admin();
 
 $adminScript = basename($_SERVER['SCRIPT_NAME'] ?? '');

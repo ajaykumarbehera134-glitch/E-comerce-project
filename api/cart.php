@@ -1,4 +1,4 @@
-goo<?php
+<?php
 /**
  * STARK TECHNOLOGIES — Cart REST API Endpoint
  */

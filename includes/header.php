@@ -8,6 +8,10 @@ require_once __DIR__ . '/database.php';
 require_once __DIR__ . '/auth.php';
 require_once __DIR__ . '/functions.php';
 
+if (!headers_sent()) {
+    header('Content-Type: text/html; charset=UTF-8');
+}
+
 $pageTitle = $pageTitle ?? APP_NAME . ' — ' . APP_TAGLINE;
 $pageDesc = $pageDesc ?? 'Gen-Z electric appliances, smart-home products, and lifestyle electronics designed for the generation that refuses boring.';
 $currentScript = basename($_SERVER['SCRIPT_NAME'] ?? '');
