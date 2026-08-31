@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg-air" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#080c10"/><stop offset="100%" stop-color="#121822"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg-air)"/>
+  <path d="M50 0 V600 M150 0 V600 M250 0 V600 M350 0 V600 M450 0 V600 M550 0 V600 M0 50 H600 M0 150 H600 M0 250 H600 M0 350 H600 M0 450 H600 M0 550 H600" stroke="#1a2536" stroke-width="1" stroke-dasharray="2 4"/>
+  <text x="30" y="45" fill="#00f0ff" font-family="monospace" font-size="12" font-weight="bold">STARK//MODULAR // AIR-14</text>
+  <text x="470" y="45" fill="#ccff00" font-family="monospace" font-size="12">5W [USB-C]</text>
+  <!-- Hexagonal Magnetic Base -->
+  <polygon points="300,450 360,470 360,495 300,515 240,495 240,470" fill="#121926" stroke="#00f0ff" stroke-width="3"/>
+  <!-- Stem -->
+  <line x1="300" y1="460" x2="300" y2="340" stroke="#223048" stroke-width="16"/>
+  <line x1="300" y1="460" x2="300" y2="340" stroke="#ccff00" stroke-width="2"/>
+  <!-- Mini Turbine Shroud -->
+  <circle cx="300" cy="250" r="90" fill="#101622" stroke="#00f0ff" stroke-width="4"/>
+  <circle cx="300" cy="250" r="70" fill="#070c14" stroke="#ff007a" stroke-width="2"/>
+  <!-- Impeller -->
+  <g transform="translate(300, 250)">
+    <path d="M0 0 C20 -30, 45 -20, 60 0 Z" fill="#ccff00"/>
+    <path d="M0 0 C30 20, 20 45, 0 60 Z" fill="#ccff00"/>
+    <path d="M0 0 C-20 30, -45 20, -60 0 Z" fill="#ccff00"/>
+    <path d="M0 0 C-30 -20, -20 -45, 0 -60 Z" fill="#ccff00"/>
+    <circle cx="0" cy="0" r="18" fill="#000" stroke="#00f0ff" stroke-width="2"/>
+  </g>
+  <text x="30" y="565" fill="#888" font-family="monospace" font-size="11">STEPLESS ROTARY DIAL // MAGNETIC MOUNT</text>
+</svg>

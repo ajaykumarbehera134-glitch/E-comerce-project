@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg-heat" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#080f0c"/><stop offset="100%" stop-color="#101e18"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg-heat)"/>
+  <path d="M50 0 V600 M150 0 V600 M250 0 V600 M350 0 V600 M450 0 V600 M550 0 V600 M0 50 H600 M0 150 H600 M0 250 H600 M0 350 H600 M0 450 H600 M0 550 H600" stroke="#162e24" stroke-width="1" stroke-dasharray="2 4"/>
+  <text x="30" y="45" fill="#ccff00" font-family="monospace" font-size="12" font-weight="bold">STARK//THERMAL // HEAT-09</text>
+  <text x="470" y="45" fill="#00f0ff" font-family="monospace" font-size="12">1800W [23mm]</text>
+  <!-- Induction Glass Top Surface (Isometric-style) -->
+  <rect x="120" y="160" width="360" height="280" rx="16" fill="#0b0e10" stroke="#ccff00" stroke-width="4"/>
+  <!-- Induction Heating Rings -->
+  <circle cx="300" cy="280" r="90" fill="none" stroke="#ff007a" stroke-width="3" stroke-dasharray="8 8"/>
+  <circle cx="300" cy="280" r="60" fill="none" stroke="#ccff00" stroke-width="2"/>
+  <circle cx="300" cy="280" r="30" fill="none" stroke="#00f0ff" stroke-width="2"/>
+  <circle cx="300" cy="280" r="6" fill="#ff007a"/>
+  <!-- Rotary OLED Dial -->
+  <rect x="230" y="380" width="140" height="45" rx="8" fill="#000" stroke="#00f0ff" stroke-width="2"/>
+  <circle cx="260" cy="402" r="14" fill="#141414" stroke="#ccff00" stroke-width="2"/>
+  <text x="290" y="408" fill="#ccff00" font-family="monospace" font-size="14" font-weight="bold">1800W</text>
+  <text x="30" y="565" fill="#888" font-family="monospace" font-size="11">ULTRA-THIN 23MM // 9 POWER LEVELS</text>
+</svg>

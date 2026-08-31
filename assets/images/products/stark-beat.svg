@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg-beat" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#080c10"/><stop offset="100%" stop-color="#101924"/>
+    </linearGradient>
+    <linearGradient id="rgb-rainbow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ff007a"/><stop offset="33%" stop-color="#00f0ff"/><stop offset="66%" stop-color="#ccff00"/><stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg-beat)"/>
+  <path d="M50 0 V600 M150 0 V600 M250 0 V600 M350 0 V600 M450 0 V600 M550 0 V600 M0 50 H600 M0 150 H600 M0 250 H600 M0 350 H600 M0 450 H600 M0 550 H600" stroke="#182538" stroke-width="1" stroke-dasharray="2 4"/>
+  <text x="30" y="45" fill="#ccff00" font-family="monospace" font-size="12" font-weight="bold">STARK//AUDIO // BEAT-05</text>
+  <text x="470" y="45" fill="#00f0ff" font-family="monospace" font-size="12">18W RMS [IPX7]</text>
+  <!-- Speaker Column -->
+  <rect x="230" y="140" width="140" height="340" rx="35" fill="#121820" stroke="#ccff00" stroke-width="4"/>
+  <!-- 360 RGB Visualizer Bars -->
+  <rect x="245" y="170" width="110" height="280" rx="20" fill="#000" stroke="#00f0ff" stroke-width="1.5"/>
+  <rect x="260" y="190" width="80" height="240" rx="10" fill="url(#rgb-rainbow)" opacity="0.85"/>
+  <!-- Speaker Mesh Rings -->
+  <circle cx="300" cy="140" r="45" fill="#1e2530" stroke="#ff007a" stroke-width="3"/>
+  <circle cx="300" cy="480" r="45" fill="#1e2530" stroke="#ff007a" stroke-width="3"/>
+  <circle cx="300" cy="140" r="15" fill="#000" stroke="#00f0ff" stroke-width="2"/>
+  <circle cx="300" cy="480" r="15" fill="#000" stroke="#00f0ff" stroke-width="2"/>
+  <!-- Controls -->
+  <text x="300" y="315" text-anchor="middle" fill="#000" font-family="monospace" font-size="28" font-weight="bold">⚡</text>
+  <text x="30" y="565" fill="#888" font-family="monospace" font-size="11">24-HR PLAYTIME // DUAL NEODYMIUM</text>
+</svg>

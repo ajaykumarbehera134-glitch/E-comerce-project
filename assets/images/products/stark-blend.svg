@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg-blend" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#12080f"/><stop offset="100%" stop-color="#241020"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg-blend)"/>
+  <path d="M50 0 V600 M150 0 V600 M250 0 V600 M350 0 V600 M450 0 V600 M550 0 V600 M0 50 H600 M0 150 H600 M0 250 H600 M0 350 H600 M0 450 H600 M0 550 H600" stroke="#36152a" stroke-width="1" stroke-dasharray="2 4"/>
+  <text x="30" y="45" fill="#ff007a" font-family="monospace" font-size="12" font-weight="bold">STARK//PORTABLE // BLEND-07</text>
+  <text x="470" y="45" fill="#ccff00" font-family="monospace" font-size="12">60W [22k RPM]</text>
+  <!-- Motor Base -->
+  <rect x="230" y="340" width="140" height="130" rx="16" fill="#1b121e" stroke="#ff007a" stroke-width="4"/>
+  <circle cx="300" cy="405" r="18" fill="#000" stroke="#ccff00" stroke-width="2"/>
+  <circle cx="300" cy="405" r="6" fill="#00f0ff"/>
+  <!-- Tritan Jar -->
+  <path d="M240 140 H360 L350 340 H250 Z" fill="#0d1b26" stroke="#00f0ff" stroke-width="3" opacity="0.85"/>
+  <!-- Titanium 6-Blade Cutter -->
+  <polygon points="300,325 320,335 300,345 280,335" fill="#ff007a"/>
+  <!-- Measurement Ticks -->
+  <line x1="260" y1="180" x2="280" y2="180" stroke="#ccff00" stroke-width="2"/>
+  <line x1="260" y1="220" x2="280" y2="220" stroke="#ccff00" stroke-width="2"/>
+  <line x1="260" y1="260" x2="280" y2="260" stroke="#ccff00" stroke-width="2"/>
+  <text x="30" y="565" fill="#888" font-family="monospace" font-size="11">USB-C TURBO // TITANIUM 6-BLADE</text>
+</svg>

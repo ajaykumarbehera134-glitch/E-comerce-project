@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg-pulse" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#080e0c"/><stop offset="100%" stop-color="#101e18"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg-pulse)"/>
+  <path d="M50 0 V600 M150 0 V600 M250 0 V600 M350 0 V600 M450 0 V600 M550 0 V600 M0 50 H600 M0 150 H600 M0 250 H600 M0 350 H600 M0 450 H600 M0 550 H600" stroke="#162e24" stroke-width="1" stroke-dasharray="2 4"/>
+  <text x="30" y="45" fill="#ccff00" font-family="monospace" font-size="12" font-weight="bold">STARK//SONIC // PULSE-13</text>
+  <text x="470" y="45" fill="#00f0ff" font-family="monospace" font-size="12">3W [42k VPM]</text>
+  <!-- Handle Body -->
+  <rect x="270" y="220" width="60" height="240" rx="14" fill="#141d1a" stroke="#ccff00" stroke-width="3"/>
+  <circle cx="300" cy="270" r="10" fill="#000" stroke="#00f0ff" stroke-width="2"/>
+  <circle cx="300" cy="310" r="3" fill="#ccff00"/>
+  <circle cx="300" cy="330" r="3" fill="#ccff00"/>
+  <circle cx="300" cy="350" r="3" fill="#ccff00"/>
+  <!-- Brush Head -->
+  <rect x="285" y="110" width="30" height="110" rx="6" fill="#1a2622" stroke="#00f0ff" stroke-width="2"/>
+  <!-- Diamond Bristles -->
+  <path d="M315 120 H345 V160 H315 Z" fill="#ccff00" stroke="#000" stroke-width="1"/>
+  <!-- Wireless Charging Base -->
+  <ellipse cx="300" cy="475" rx="65" ry="18" fill="#0b100e" stroke="#ff007a" stroke-width="3"/>
+  <text x="30" y="565" fill="#888" font-family="monospace" font-size="11">90-DAY WIRELESS // DUPONT DIAMOND BRISTLES</text>
+</svg>

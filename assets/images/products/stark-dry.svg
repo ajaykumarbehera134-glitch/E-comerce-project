@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg-dry" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#12080d"/><stop offset="100%" stop-color="#24101a"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg-dry)"/>
+  <path d="M50 0 V600 M150 0 V600 M250 0 V600 M350 0 V600 M450 0 V600 M550 0 V600 M0 50 H600 M0 150 H600 M0 250 H600 M0 350 H600 M0 450 H600 M0 550 H600" stroke="#361528" stroke-width="1" stroke-dasharray="2 4"/>
+  <text x="30" y="45" fill="#ff007a" font-family="monospace" font-size="12" font-weight="bold">STARK//SONIC // DRY-11</text>
+  <text x="450" y="45" fill="#ccff00" font-family="monospace" font-size="12">1100W [110k RPM]</text>
+  <!-- Handle -->
+  <rect x="220" y="240" width="55" height="240" rx="14" fill="#18121a" stroke="#ff007a" stroke-width="3"/>
+  <circle cx="247" cy="300" r="10" fill="#000" stroke="#00f0ff" stroke-width="2"/>
+  <circle cx="247" cy="340" r="10" fill="#000" stroke="#ccff00" stroke-width="2"/>
+  <!-- Supersonic Head Cylinder -->
+  <rect x="170" y="160" width="270" height="90" rx="18" fill="#130e15" stroke="#ff007a" stroke-width="4"/>
+  <!-- LED Temperature Ring -->
+  <circle cx="410" cy="205" r="35" fill="#000" stroke="#00f0ff" stroke-width="4"/>
+  <circle cx="410" cy="205" r="20" fill="none" stroke="#ff007a" stroke-width="3" stroke-dasharray="4 4"/>
+  <circle cx="410" cy="205" r="8" fill="#ccff00"/>
+  <!-- Jet Airflow Lines -->
+  <line x1="160" y1="185" x2="90" y2="175" stroke="#00f0ff" stroke-width="2" stroke-dasharray="5 5"/>
+  <line x1="160" y1="205" x2="70" y2="205" stroke="#ccff00" stroke-width="3"/>
+  <line x1="160" y1="225" x2="90" y2="235" stroke="#00f0ff" stroke-width="2" stroke-dasharray="5 5"/>
+  <text x="30" y="565" fill="#888" font-family="monospace" font-size="11">200M ION PLASMA // NTC THERMAL SENSING</text>
+</svg>

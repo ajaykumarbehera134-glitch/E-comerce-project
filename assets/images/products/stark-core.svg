@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg-core" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0812"/><stop offset="100%" stop-color="#161224"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg-core)"/>
+  <path d="M50 0 V600 M150 0 V600 M250 0 V600 M350 0 V600 M450 0 V600 M550 0 V600 M0 50 H600 M0 150 H600 M0 250 H600 M0 350 H600 M0 450 H600 M0 550 H600" stroke="#261c38" stroke-width="1" stroke-dasharray="2 4"/>
+  <text x="30" y="45" fill="#ccff00" font-family="monospace" font-size="12" font-weight="bold">STARK//NEURAL // CORE-15</text>
+  <text x="460" y="45" fill="#00f0ff" font-family="monospace" font-size="12">140W [GaN III]</text>
+  <!-- GaN Hub Console -->
+  <rect x="140" y="180" width="320" height="260" rx="16" fill="#141120" stroke="#ccff00" stroke-width="4"/>
+  <!-- Top Qi Wireless Pad Ring -->
+  <ellipse cx="300" cy="210" rx="70" ry="16" fill="#0a0812" stroke="#00f0ff" stroke-width="2"/>
+  <circle cx="300" cy="210" r="6" fill="#ff007a"/>
+  <!-- Real-time OLED Power HUD Screen -->
+  <rect x="170" y="250" width="260" height="85" rx="8" fill="#000" stroke="#00f0ff" stroke-width="2"/>
+  <text x="185" y="280" fill="#ccff00" font-family="monospace" font-size="16" font-weight="bold">138.4W TOTAL</text>
+  <text x="185" y="305" fill="#00f0ff" font-family="monospace" font-size="11">C1: 96W | C2: 27W | Qi: 15W</text>
+  <text x="185" y="325" fill="#ff007a" font-family="monospace" font-size="9">TEMP: 38.2°C // EFFICIENCY: 94.6%</text>
+  <!-- Port Arrays -->
+  <rect x="170" y="360" width="45" height="18" rx="4" fill="#000" stroke="#00f0ff" stroke-width="1.5"/>
+  <rect x="230" y="360" width="45" height="18" rx="4" fill="#000" stroke="#00f0ff" stroke-width="1.5"/>
+  <rect x="290" y="360" width="45" height="18" rx="4" fill="#000" stroke="#00f0ff" stroke-width="1.5"/>
+  <rect x="350" y="358" width="38" height="22" rx="2" fill="#000" stroke="#ffe600" stroke-width="1.5"/>
+  <rect x="400" y="358" width="38" height="22" rx="2" fill="#000" stroke="#ffe600" stroke-width="1.5"/>
+  <text x="30" y="565" fill="#888" font-family="monospace" font-size="11">3x USB-C PD 3.1 // 2x USB-A // 15W QI</text>
+</svg>
