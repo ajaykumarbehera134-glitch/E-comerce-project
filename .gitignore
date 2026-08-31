@@ -1,0 +1,17 @@
+# SQLite database file (auto-created at runtime, do not commit)
+data/*.sqlite
+data/*.db
+
+# PHP error logs
+*.log
+error_log
+
+# IDE/OS files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Composer (if added later)
+vendor/
+composer.lock

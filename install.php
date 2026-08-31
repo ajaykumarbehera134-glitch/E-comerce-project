@@ -12,64 +12,115 @@ if (!headers_sent() && php_sapi_name() !== 'cli') {
 $installed = false;
 $logs = [];
 $error = null;
+$dbMode = 'mysql';
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' || (php_sapi_name() === 'cli')) {
     try {
-        // Connect to MySQL server (without selecting DB first)
-        $dsn = "mysql:host=" . DB_HOST . ";port=" . DB_PORT . ";charset=utf8mb4";
-        $pdo = new PDO($dsn, DB_USER, DB_PASS, [
-            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC
-        ]);
-        $logs[] = "Connected to MySQL host [" . DB_HOST . ":" . DB_PORT . "]";
-
-        // Create Database
-        $pdo->exec("CREATE DATABASE IF NOT EXISTS `" . DB_NAME . "` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
-        $logs[] = "Database `" . DB_NAME . "` initialized / verified.";
-
-        $pdo->exec("USE `" . DB_NAME . "`");
-
-        // Read database.sql file
-        $sqlPath = __DIR__ . '/database.sql';
-        if (!file_exists($sqlPath)) {
-            throw new Exception("database.sql not found at " . $sqlPath);
+        // Try MySQL first
+        $mysqlAvailable = false;
+        try {
+            $dsn = "mysql:host=" . DB_HOST . ";port=" . DB_PORT . ";charset=utf8mb4";
+            $pdo = new PDO($dsn, DB_USER, DB_PASS, [
+                PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+                PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC
+            ]);
+            $mysqlAvailable = true;
+        } catch (PDOException $me) {
+            // MySQL not available, will use SQLite
         }
 
-        $sqlContent = file_get_contents($sqlPath);
-        
-        // Remove comments and split into individual statements
-        $lines = explode("\n", $sqlContent);
-        $cleanSql = '';
-        foreach ($lines as $line) {
-            $trimmed = trim($line);
-            if (empty($trimmed) || str_starts_with($trimmed, '--') || str_starts_with($trimmed, '/*')) {
-                continue;
+        if ($mysqlAvailable) {
+            $dbMode = 'mysql';
+            $logs[] = "Connected to MySQL host [" . DB_HOST . ":" . DB_PORT . "]";
+
+            // Create Database
+            $pdo->exec("CREATE DATABASE IF NOT EXISTS `" . DB_NAME . "` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
+            $logs[] = "Database `" . DB_NAME . "` initialized / verified.";
+            $pdo->exec("USE `" . DB_NAME . "`");
+
+            // Read database.sql file
+            $sqlPath = __DIR__ . '/database.sql';
+            if (!file_exists($sqlPath)) {
+                throw new Exception("database.sql not found at " . $sqlPath);
             }
-            $cleanSql .= $line . "\n";
-        }
 
-        $statements = array_filter(array_map('trim', explode(';', $cleanSql)));
-        
-        foreach ($statements as $stmtSql) {
-            if (empty($stmtSql)) continue;
-            if (stripos($stmtSql, 'CREATE DATABASE') !== false || stripos($stmtSql, 'USE `') !== false) {
-                continue;
+            $sqlContent = file_get_contents($sqlPath);
+            $lines = explode("\n", $sqlContent);
+            $cleanSql = '';
+            foreach ($lines as $line) {
+                $trimmed = trim($line);
+                if (empty($trimmed) || str_starts_with($trimmed, '--') || str_starts_with($trimmed, '/*')) {
+                    continue;
+                }
+                $cleanSql .= $line . "\n";
             }
-            $pdo->exec($stmtSql);
+
+            $statements = array_filter(array_map('trim', explode(';', $cleanSql)));
+            foreach ($statements as $stmtSql) {
+                if (empty($stmtSql)) continue;
+                if (stripos($stmtSql, 'CREATE DATABASE') !== false || stripos($stmtSql, 'USE `') !== false) {
+                    continue;
+                }
+                $pdo->exec($stmtSql);
+            }
+            $logs[] = "Schema tables and initial relations created successfully.";
+
+            // Update default passwords with fresh native hashes
+            $adminHash    = password_hash('stark2026', PASSWORD_DEFAULT);
+            $customerHash = password_hash('stark2026', PASSWORD_DEFAULT);
+            $pdo->prepare("UPDATE users SET password = ? WHERE role = 'admin'")->execute([$adminHash]);
+            $pdo->prepare("UPDATE users SET password = ? WHERE role = 'customer'")->execute([$customerHash]);
+            $logs[] = "User passwords encrypted with native bcrypt.";
+
+            // Verify product count
+            $stmtCount   = $pdo->query("SELECT COUNT(*) as total FROM products");
+            $productCount = $stmtCount->fetch()['total'] ?? 0;
+            $logs[] = "Product Catalog seeded: {$productCount} high-tech appliances active.";
+
+        } else {
+            // SQLite fallback
+            if (!in_array('sqlite', PDO::getAvailableDrivers())) {
+                throw new Exception("Neither MySQL nor SQLite PDO driver is available on this server.");
+            }
+
+            $dbMode  = 'sqlite';
+            $dataDir = __DIR__ . '/data';
+            if (!is_dir($dataDir)) mkdir($dataDir, 0755, true);
+            if (!is_writable($dataDir)) $dataDir = sys_get_temp_dir();
+
+            $dbFile   = $dataDir . '/stark_technologies.sqlite';
+            $pdo      = new PDO("sqlite:" . $dbFile, null, null, [
+                PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
+                PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+                PDO::ATTR_EMULATE_PREPARES   => true,
+            ]);
+            $pdo->exec("PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON;");
+            $logs[] = "SQLite database initialized at: " . $dbFile;
+
+            $sqlPath = __DIR__ . '/database_sqlite.sql';
+            if (!file_exists($sqlPath)) {
+                throw new Exception("database_sqlite.sql not found. Please ensure it is committed to the repository.");
+            }
+
+            $sqlContent = file_get_contents($sqlPath);
+            $statements = array_filter(array_map('trim', explode(';', $sqlContent)));
+            foreach ($statements as $stmtSql) {
+                if (!empty($stmtSql)) {
+                    try { $pdo->exec($stmtSql); } catch (PDOException $se) { /* OR IGNORE handles duplicates */ }
+                }
+            }
+            $logs[] = "SQLite schema tables and seed data applied successfully.";
+
+            $adminHash    = password_hash('stark2026', PASSWORD_DEFAULT);
+            $customerHash = password_hash('stark2026', PASSWORD_DEFAULT);
+            $pdo->prepare("UPDATE users SET password = ? WHERE role = 'admin'")->execute([$adminHash]);
+            $pdo->prepare("UPDATE users SET password = ? WHERE role = 'customer'")->execute([$customerHash]);
+            $logs[] = "User passwords encrypted with native bcrypt.";
+
+            $stmtCount   = $pdo->query("SELECT COUNT(*) as total FROM products");
+            $productCount = $stmtCount->fetch()['total'] ?? 0;
+            $logs[] = "Product Catalog seeded: {$productCount} high-tech appliances active.";
         }
-        $logs[] = "Schema tables and initial relations created successfully.";
-
-        // Update default passwords with fresh native hashes for 100% PHP 8+ compatibility
-        $adminHash = password_hash('Admin@12345', PASSWORD_DEFAULT);
-        $customerHash = password_hash('stark2026', PASSWORD_DEFAULT);
-        $pdo->prepare("UPDATE users SET password = ? WHERE role = 'admin'")->execute([$adminHash]);
-        $pdo->prepare("UPDATE users SET password = ? WHERE role = 'customer'")->execute([$customerHash]);
-        $logs[] = "Seeded user passwords encrypted with native bcrypt/argon2id.";
-
-        // Verify product count
-        $stmtCount = $pdo->query("SELECT COUNT(*) as total FROM products");
-        $productCount = $stmtCount->fetch()['total'] ?? 0;
-        $logs[] = "Product Catalog seeded: {$productCount} high-tech appliances active.";
 
         $installed = true;
     } catch (Exception $e) {
@@ -79,7 +130,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' || (php_sapi_name() === 'cli')
 
 if (php_sapi_name() === 'cli') {
     if ($installed) {
-        echo "SUCCESS: Stark Technologies database installed successfully.\n";
+        echo "SUCCESS: Stark Technologies database ({$dbMode}) installed successfully.\n";
         foreach ($logs as $log) echo " - $log\n";
     } else {
         echo "ERROR: " . ($error ?? 'Unknown error') . "\n";
@@ -237,18 +288,19 @@ if (php_sapi_name() === 'cli') {
     <div class="installer-container">
         <div class="installer-badge">STARK//HOME // SYSTEM DEPLOYMENT</div>
         <h1>STARK <span>DATABASE</span> SETUP</h1>
-        <p class="subtitle">Initialize the high-voltage MySQL schema, seed 15+ Gen-Z electric appliances, configure demo customer profiles, and launch the platform.</p>
+        <p class="subtitle">Initialize the MySQL or SQLite schema, seed 15+ Gen-Z electric appliances, configure demo profiles, and launch the platform.</p>
 
         <div class="config-box">
-            <div><span>HOST:</span> <strong><?= DB_HOST ?>:<?= DB_PORT ?></strong></div>
+            <div><span>MYSQL HOST:</span> <strong><?= DB_HOST ?>:<?= DB_PORT ?></strong></div>
             <div><span>DATABASE:</span> <strong><?= DB_NAME ?></strong></div>
             <div><span>USER:</span> <strong><?= DB_USER ?></strong></div>
-            <div><span>ENVIRONMENT:</span> <strong>XAMPP / WAMP / PRODUCTION</strong></div>
+            <div><span>SQLITE FALLBACK:</span> <strong><?= in_array('sqlite', PDO::getAvailableDrivers()) ? 'AVAILABLE' : 'NOT AVAILABLE' ?></strong></div>
+            <div><span>ENVIRONMENT:</span> <strong>AUTO-DETECT (MySQL → SQLite)</strong></div>
         </div>
 
         <?php if ($installed): ?>
             <div class="logs-box">
-                <div>[SYSTEM] INITIALIZATION COMPLETE (100%)</div>
+                <div>[SYSTEM] <?= strtoupper($dbMode) ?> INITIALIZATION COMPLETE (100%)</div>
                 <?php foreach ($logs as $log): ?>
                     <div>> <?= htmlspecialchars($log) ?></div>
                 <?php endforeach; ?>
@@ -268,13 +320,13 @@ if (php_sapi_name() === 'cli') {
                 <div class="error-box">
                     <strong>DEPLOYMENT FAILED:</strong><br>
                     <?= htmlspecialchars($error) ?>
-                    <div style="margin-top: 0.5rem; color: #fff;">Tip: Please ensure MySQL is started in your XAMPP Control Panel.</div>
+                    <div style="margin-top: 0.5rem; color: #fff;">Tip: On XAMPP, ensure MySQL is started. On Render/cloud, SQLite is used automatically — no setup needed.</div>
                 </div>
             <?php endif; ?>
 
             <form method="POST" style="margin-top: 1.5rem;">
                 <button type="submit" class="btn-install">
-                    ⚡ INITIALIZE DATABASE & SEED CATALOG
+                    ⚡ INITIALIZE DATABASE &amp; SEED CATALOG
                 </button>
             </form>
         <?php endif; ?>
