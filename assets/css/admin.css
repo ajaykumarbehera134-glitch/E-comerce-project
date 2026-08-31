@@ -4,7 +4,7 @@
    ========================================================================== */
 
 :root {
-  --admin-sidebar-width: 270px;
+  --admin-sidebar-width: 315px;
   --stark-black: #050505;
   --stark-dark: #0b0b0f;
   --stark-panel: #111118;
@@ -22,17 +22,22 @@
 
 .admin-layout {
   display: flex;
+  flex-direction: row;
   min-height: 100vh;
+  width: 100%;
   background: var(--stark-black);
   color: var(--stark-text);
   font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+  overflow-x: hidden;
 }
 
 /* ==========================================================================
    SIDEBAR NAVIGATION
    ========================================================================== */
-.admin-sidebar {
-  width: var(--admin-sidebar-width);
+.admin-sidebar,
+.sidebar {
+  width: var(--admin-sidebar-width, 315px);
+  min-width: var(--admin-sidebar-width, 315px);
   background: var(--stark-dark);
   border-right: 3px solid var(--stark-border);
   display: flex;
@@ -105,12 +110,17 @@
 /* ==========================================================================
    MAIN TOPBAR & CONTENT
    ========================================================================== */
-.admin-main {
-  flex-grow: 1;
+.admin-main,
+.main-content {
+  flex: 1;
   display: flex;
   flex-direction: column;
   min-width: 0;
+  width: calc(100% - var(--admin-sidebar-width, 315px));
+  max-width: 100%;
+  margin-left: 0;
   background: var(--stark-black);
+  position: relative;
 }
 
 .admin-topbar {
@@ -126,6 +136,8 @@
   top: 0;
   z-index: 90;
   gap: 1.5rem;
+  width: 100%;
+  min-width: 0;
 }
 
 .admin-page-title {
@@ -135,6 +147,7 @@
   text-transform: uppercase;
   color: #ffffff;
   letter-spacing: 0.5px;
+  min-width: 0;
 }
 .admin-page-title span { color: var(--stark-cyan); }
 
@@ -404,15 +417,105 @@ textarea.form-control {
   color: #ffffff;
 }
 
-/* Responsive Rules */
+/* ==========================================================================
+   ADMIN CONTENT GRID & TWO-PANEL LAYOUTS (ORDER DETAILS, ETC.)
+   ========================================================================== */
+.content-grid,
+.order-content-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(320px, 0.8fr);
+  gap: 32px;
+  align-items: start;
+  width: 100%;
+  min-width: 0;
+}
+
+.content-grid > *,
+.order-content-grid > * {
+  min-width: 0;
+}
+
+.order-header-wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  width: 100%;
+  min-width: 0;
+}
+
+.order-header-title {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.order-header-title h2,
+.order-title {
+  font-family: 'Orbitron', Arial, sans-serif;
+  font-size: 2rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin-top: 4px;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+/* ==========================================================================
+   RESPONSIVE RULES (MOBILE, TABLET & DESKTOP)
+   ========================================================================== */
+@media (max-width: 1100px) {
+  .content-grid,
+  .order-content-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
 @media (max-width: 1024px) {
-  .admin-layout { flex-direction: column; }
-  .admin-sidebar { width: 100%; height: auto; position: static; }
-  .admin-nav { flex-direction: row; flex-wrap: wrap; overflow-y: visible; }
+  .admin-layout {
+    flex-direction: column;
+  }
+  .admin-sidebar,
+  .sidebar {
+    width: 100%;
+    min-width: 100%;
+    height: auto;
+    position: static;
+  }
+  .admin-main,
+  .main-content {
+    width: 100%;
+  }
+  .admin-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    overflow-y: visible;
+  }
 }
 
 @media (max-width: 768px) {
-  .admin-content { padding: 1.25rem; }
-  .admin-topbar { padding: 0.75rem 1rem; flex-direction: column; align-items: flex-start; }
-  .admin-form-card { padding: 1.5rem; }
+  .admin-content {
+    padding: 1.25rem;
+  }
+  .admin-topbar {
+    padding: 0.75rem 1rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+  .admin-page-title {
+    white-space: normal;
+  }
+  .admin-form-card {
+    padding: 1.5rem;
+  }
+  .order-header-wrap {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
 }
